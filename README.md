@@ -151,4 +151,41 @@ The evaluation dataset contains user questions, retrieved contexts, generated re
 | Metric | Purpose |
 |---|---|
 | Faithfulness | Measures whether generated claims are supported by retrieved context. |
-| Answer Relevancy | Measures how relevant the generated answer is to the user's question.
+| Answer Relevancy | Measures how relevant the generated answer is to the user's question. |
+
+### Evaluation Results
+
+| Metric | Score |
+|---|---:|
+| Faithfulness | 0.5733 |
+| Answer Relevancy | 0.7733 |
+
+These results provide an initial measurement of the chatbot's grounding and answer relevance on the evaluated subset.
+
+## 8. Knowledge Base
+
+The initial knowledge base includes three foundational research papers:
+
+1. Richard P. Feynman (1982) – *Simulating Physics with Computers*.
+2. Peter W. Shor (1994) – *Algorithms for Quantum Computation: Discrete Logarithms and Factoring*.
+3. Lov K. Grover (1996) – *A Fast Quantum Mechanical Algorithm for Database Search*.
+
+## 9. Limitations
+
+- Responses depend on the information available in the knowledge base.
+- The chatbot may not accurately answer questions outside its document collection.
+- Retrieval quality depends on document chunking and embedding similarity.
+- Generated answers may occasionally contain unsupported information.
+- RAGAS evaluation scores depend on the evaluation dataset and evaluator model.
+
+## 10. Future Improvements
+
+- Expand the knowledge base with additional quantum science resources.
+- Improve retrieval quality through chunking and retrieval optimization.
+- Add conversation history for multi-turn interactions.
+- Improve source attribution and citation accuracy.
+- Expand evaluation using a larger and more diverse question dataset.
+
+## 11. Conclusion
+
+The Quantum Science RAG Chatbot demonstrates how Retrieval-Augmented Generation can make complex scientific information more accessible to beginners by combining semantic retrieval, vector storage, and LLM-based answer generation.
