@@ -8,7 +8,7 @@ The chatbot retrieves relevant information from selected research papers and use
 
 Understanding quantum science can be challenging for beginners because research papers often contain complex terminology and mathematical concepts.
 
-This project addresses that problem by providing a conversational interface where users can ask questions about quantum science and receive beginner-friendly explanations based on a curated knowledge base.
+This project provides a conversational interface where users can ask questions about quantum science and receive beginner-friendly explanations based on a curated knowledge base.
 
 ### Key Features
 
@@ -18,21 +18,22 @@ This project addresses that problem by providing a conversational interface wher
 - Vector storage and similarity-based retrieval.
 - Context-aware answer generation using an LLM.
 - Source information and citations.
+- Interactive user interface through `ui.py`.
 - RAG evaluation using RAGAS.
 
 ## 2. Technology Stack
 
-| Component            | Technology                                    |
-| -------------------- | --------------------------------------------- |
-| Programming language | Python                                        |
-| LLM                  | Groq API – GPT-OSS-20B                        |
-| Embedding model      | Sentence Transformers – all-MiniLM-L6-v2      |
-| Vector database      | Weaviate Cloud                                |
-| Vector indexing      | HNSW                                          |
-| Similarity metric    | Cosine similarity                             |
-| RAG framework        | LangChain                                     |
-| Evaluation           | RAGAS                                         |
-| Interface            | Gradio (if included in the final application) |
+| Component | Technology |
+|---|---|
+| Programming language | Python |
+| LLM | Groq API – GPT-OSS-20B |
+| Embedding model | Sentence Transformers – all-MiniLM-L6-v2 |
+| Vector database | Weaviate Cloud |
+| Vector indexing | HNSW |
+| Similarity metric | Cosine similarity |
+| RAG framework | LangChain |
+| Evaluation | RAGAS |
+| User interface | `ui.py` |
 
 ## 3. System Architecture
 
@@ -47,13 +48,14 @@ flowchart TD
     C --> D[Embedding Model]
     D --> E[Weaviate Vector Database]
 
-    F[User Question] --> G[Embedding Model]
-    G --> H[RAG Retriever]
-    E --> H
-    H --> I[Relevant Context]
-    I --> J[LLM - Groq GPT-OSS-20B]
-    J --> K[Generated Answer]
-    K --> L[User Interface]
+    F[User Question] --> G[ui.py - User Interface]
+    G --> H[Embedding Model]
+    H --> I[RAG Retriever]
+    E --> I
+    I --> J[Relevant Context]
+    J --> K[Groq LLM - GPT-OSS-20B]
+    K --> L[Generated Answer]
+    L --> G
 ```
 
 ### Workflow Explanation
@@ -67,12 +69,12 @@ flowchart TD
 
 **Question Answering**
 
-1. The user submits a question.
+1. The user submits a question through the interface.
 2. The question is converted into an embedding.
-3. The retriever searches Weaviate for semantically relevant chunks.
+3. The retriever searches Weaviate for relevant chunks.
 4. Retrieved context is passed to the LLM.
 5. Groq generates an answer using the retrieved information.
-6. The answer and available source information are returned to the user.
+6. The answer and source information are displayed through `ui.py`.
 
 ## 4. Project Setup
 
@@ -126,72 +128,27 @@ Replace the placeholder values with your actual credentials.
 
 ## 6. Running the Application
 
-After configuring the environment variables and installing dependencies:
+After installing dependencies and configuring the environment variables:
 
-1. Verify that your Weaviate Cloud database is accessible.
+1. Ensure your Weaviate Cloud database is accessible.
 2. Confirm that the required collection and document vectors are available.
-3. Start the application using its main entry-point file.
-
-For example, if your entry-point is `app.py`:
+3. Start the chatbot using the UI entry point:
 
 ```bash
-python app.py
+python ui.py
 ```
 
-If your project uses a different entry point, replace the command with the appropriate filename.
+Follow the local URL or launch instructions displayed in the terminal to access the application.
 
 ## 7. RAG Evaluation
 
 The chatbot is evaluated using RAGAS to assess the quality of its generated responses.
 
-The evaluation uses a question-and-answer dataset containing user questions, retrieved contexts, generated responses, and reference answers.
+The evaluation dataset contains user questions, retrieved contexts, generated responses, and reference answers.
 
 ### Evaluation Metrics
 
-| Metric           | Purpose                                                               |
-| ---------------- | --------------------------------------------------------------------- |
-| Faithfulness     | Measures whether generated claims are supported by retrieved context. |
-| Answer Relevancy | Measures how relevant the generated answer is to the user's question. |
-
-### Evaluation Results
-
-The initial evaluation produced the following scores:
-
-| Metric           |  Score |
-| ---------------- | -----: |
-| Faithfulness     | 0.5733 |
-| Answer Relevancy | 0.7733 |
-
-These results provide an initial measurement of the chatbot's grounding and answer relevance on the evaluated subset.
-
-## 8. Knowledge Base
-
-The initial knowledge base includes the following research papers:
-
-1. Richard P. Feynman (1982) – *Simulating Physics with Computers*.
-2. Peter W. Shor (1994) – *Algorithms for Quantum Computation: Discrete Logarithms and Factoring*.
-3. Lov K. Grover (1996) – *A Fast Quantum Mechanical Algorithm for Database Search*.
-
-These papers provide foundational material on quantum computation, quantum algorithms, and quantum search.
-
-## 9. Limitations
-
-- Responses depend on the information available in the knowledge base.
-- The chatbot may not answer questions outside its document collection accurately.
-- Retrieval quality depends on document chunking and embedding similarity.
-- Generated answers may occasionally contain unsupported information.
-- RAGAS evaluation scores depend on the evaluation dataset and evaluator model.
-
-## 10. Future Improvements
-
-- Expand the knowledge base with additional quantum science resources.
-- Improve retrieval quality through chunking and retrieval optimization.
-- Add conversation history for multi-turn interactions.
-- Improve source attribution and citation accuracy.
-- Expand evaluation using a larger and more diverse question dataset.
-
-## 11. Conclusion
-
-The Quantum Science RAG Chatbot demonstrates how Retrieval-Augmented Generation can make complex scientific information more accessible to beginners.
-
-By combining semantic retrieval, a vector database, and an LLM, the application provides a conversational way to explore foundational concepts in quantum science.
+| Metric | Purpose |
+|---|---|
+| Faithfulness | Measures whether generated claims are supported by retrieved context. |
+| Answer Relevancy | Measures how relevant the generated answer is to the user's question.
